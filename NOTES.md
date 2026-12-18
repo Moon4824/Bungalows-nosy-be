@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** RAZAFIMANANTSOA Rojovola Salomon et RAKOTONDRAMANANA Andriantsoa Iantran'ny Avo
+**Binôme :** RAZAFIMANANTSOA Rojovola Salomon (A) et RAKOTONDRAMANANA Andriantsoa Iantran'ny Avo (B)
 **Groupe / classe :** P18 B , S5
 
 ## Répartition du travail
@@ -57,6 +57,10 @@ Les seuils entre parenthèses s'appliquent quand la **nuit d'arrivée** est de h
    | 10 → 12 janv. | 10 → 12 janv. | oui (identiques) |
 
 2. Le client qui part libère le bungalow le matin ; le suivant arrive l'après-midi, il n'y a pas de nuit commune. Exemple de la vie réelle : un locataire rend les clés à 10 h, le suivant prend possession à 15 h le même jour.
+
+3. « Non cumulable » (R10) signifie que les deux remises existent (longue durée et fidélité) mais on n'en garde que la plus forte : dans l'exemple C (7 nuits et 5 séjours terminés), la remise de longueur vaut 10 % et celle de fidélité 8 % → on garde 10 %. « Non applicable » (R9) signifie que la fidélité ne s'applique tout simplement pas : dans l'exemple E (séjour en haute saison), aucune remise de fidélité n'est calculée, même si le client a 5 séjours terminés.
+
+4. La taxe est de 28 000 Ar pour 14 nuits car elle est plafonnée à 7 nuits : `2000 * adultes * min(nbNuits, 7)` = `2000 * 2 * min(14, 7)` = 28 000 Ar (et non 14 nuits × 2 adultes × 2 000 = 56 000 Ar).
 
 ## Bogue le plus instructif
 
