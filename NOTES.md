@@ -77,6 +77,14 @@ Les seuils entre parenthèses s'appliquent quand la **nuit d'arrivée** est de h
 
    Avec `BEGIN IMMEDIATE`, A prend le verrou d'écriture dès le début de la transaction (avant la vérification). B ne peut pas obtenir son propre `BEGIN IMMEDIATE` tant que A n'a pas fait `COMMIT` ou `ROLLBACK` (SQLite renvoie `database is locked`). Quand B peut enfin continuer, il relit la disponibilité et voit la réservation de A : il refuse. (Voir la sortie de `concurrence.php`.)
 
+**Question bonus (Bonus B).** Le déclencheur rend-il `BEGIN IMMEDIATE` inutile ?
+
+Non, pas complètement : les deux se complètent.
+
+- Le **trigger** est un filet de sécurité en base (défense en profondeur) : il empêche toute insertion `CONFIRMEE` qui chevauche une autre, même via un `INSERT` manuel ou un autre programme. Sans lui, une erreur applicative pourrait violer l'invariant.
+- Mais il ne remplace pas `BEGIN IMMEDIATE` côté application : sans verrou, deux transactions concurrentes peuvent passer la vérification de disponibilité puis tenter l'insertion en même temps ; le trigger fera échouer l'une avec `CHEVAUCHEMENT`, mais l'application devra gérer cette erreur (rollback, message). `BEGIN IMMEDIATE` sérialise proprement la séquence « vérifier puis insérer », évite la course et donne un comportement prévisible.
+- Conclusion : le trigger protège l'invariant des données ; `BEGIN IMMEDIATE` protège le déroulement métier. Il faut garder les deux.
+
 ## Bogue le plus instructif
 
 - **Symptôme :** deux séjours qui se touchaient (départ le 16 janvier, arrivée le 16 janvier) étaient refusés à tort comme « occupés ».
