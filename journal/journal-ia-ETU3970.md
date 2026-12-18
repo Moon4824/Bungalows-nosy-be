@@ -16,12 +16,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N° | Heure | Outil et modèle         | Demande (résumé en une phrase)      | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture)   | Hash du commit |
-| --- | ----- | ------------------------ | ------------------------------------- | ----------------------------------------- | ----------------- | ---------------------------------------------- | -------------- |
-| 0   | 11h47 | OpenCode , Flint1.1 Free | Requête SQL pour compter les conflits | Gardée | | 12→16 janv. → **occupé** (2 conflits) | `3cce0e9` |
-| 1   |       |                          |                                       |                                           |                   |                                                |                |
-| 2   |       |                          |                                       |                                           |                   |                                                |                |
-| 3   |       |                          |                                       |                                           |                   |                                                |                |
+| N° | Heure | Outil et modèle         | Demande (résumé en une phrase)                 | Réponse : gardée, modifiée ou rejetée | Vos modifications                                                              | Vérification faite (jeu d'essai, relecture)                             | Hash du commit |
+| --- | ----- | ------------------------ | ------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------ | -------------- |
+| 0   | 11h47 | OpenCode , Flint1.1 Free | Requête SQL pour compter les conflits           | Gardée                                   |                                                                                | 12→16 janv. → **occupé** (2 conflits)                           | `3cce0e9`    |
+| 1   | 13h25 | OpenCode , Flint1.1 Free | Intégrer la disponibilité dans la route /devis | Gardée                                   | La route appelle `Disponibilite::estLibre()` après le contrôle `Demande` | Ylang 14→16 janv. 2027 → refus ; Ylang 16→18 janv. 2027 → acceptable |                |
+| 2   |       |                          |                                                  |                                           |                                                                                |                                                                          |                |
+| 3   |       |                          |                                                  |                                           |                                                                                |                                                                          |                |
 
 Bilan personnel (trois à cinq lignes)
 
@@ -31,5 +31,5 @@ Bilan personnel (trois à cinq lignes)
 
 ## Déclaration
 
-- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [x] Je peux expliquer l'ensemble du code livré.
+- [X] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [X] Je peux expliquer l'ensemble du code livré.
