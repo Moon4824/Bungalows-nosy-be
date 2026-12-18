@@ -18,7 +18,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure             | Niveau | Tâche réalisée           | Hash du commit | Jeu d'essai vérifié | Remarque                                |
 | --- | ------------------------- | ------ | --------------------------- | -------------- | --------------------- | --------------------------------------- |
 | 1   | 18/12 12h12 | 1 | Validation des dates (R1) et route `POST /devis` | `128a4a2` | 4 cas curl : 2027-02-30 refusé ; 10→12 déc. 2026 passé ; 10→10 fév. refusé ; 18→20 déc. 2026, jour=18 accepté | `<` et non `<=` ; date invalide = seul refus (retour immédiat) |
-| 2   |                           |        |                             |                |                       |                                         |
+| 2   | 18/12 12h41 | 1 | Contrôle de capacité et bungalow inexistant (R3) | `a584d3c` | Ylang 2 adultes/1 enfant refus ; Vanille 2/4 accepté ; Vanille 2/5 refus ; `id=99` refus ; 2027-02-30 toujours seul refus | Signature étendue avec `PDO $db` ; `intdiv($enfants+1, 2)` pour l'arrondi supérieur ; requête avec paramètre lié |
 | 3   |                           |        |                             |                |                       |                                         |
 
 ## Relectures croisées
