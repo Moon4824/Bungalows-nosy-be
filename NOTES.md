@@ -6,32 +6,46 @@
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
-| ------ | ---------- | ---------- |
-| 1      |            |            |
-| 2      |            |            |
-| 3      |            |            |
+| --- | --- | --- |
+| 1 | Validation de la demande (R1, R3, R4) | Disponibilité (R2) |
+| 2 | Saisons, week-end, séjour minimal (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
+| 3 | Annulation (R13, R14) | Réservation sûre (R9, R15) |
 
 ## Architecture choisie
 
-Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+Classes créées dans `src/` et rôle de chacune (une ligne par classe) :
+
+| Classe | Rôle |
+| --- | --- |
+| `Base.php` | Connexion SQLite (fourni) |
+| `Dates.php` | Outils de dates : lire, écart en jours, ajouter, liste des nuits (fourni) |
+| `Demande.php` | Validation de la demande (R1 en cours : dates valides, arrivée non passée, départ strictement après l'arrivée) |
+| `Disponibilite.php` | Contrôle de disponibilité (R2) : une requête SQL compte les lignes en conflit (réservations `CONFIRMEE` et périodes de fermeture), avec un paramètre `ignoreId` pour ignorer une réservation précise |
+
+Classes encore à venir (répartition arrêtée dans `todo.md`) : `Tarif.php`, `Sejour.php`, `Remise.php`, `Devis.php`, `Reservation.php`, `Annulation.php`.
 
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
-| --- | -------- | ---------- | --------------- | ----------------- |
-| 1   |          |            |                 |                   |
+| --- | --- | --- | --- | --- |
+| 1 | R1 : date invalide (ex. 2027-02-30) | Le refus doit être le seul | Refus : date invalide (saisie impossible dans le champ date, test avec `curl`) | Jeu d'essai « Vanille 30 février 2027 → 4 mars 2027 » |
+| 2 | R1 : départ = arrivée | Refus : départ pas après l'arrivée | `depart <= arrivee` → refus | Jeu d'essai « Vanille 10 → 10 février 2027 » |
+| 3 | R2 : départ jour J = arrivée jour J | Pas de chevauchement : Ylang 16→18 janv. 2027 est libre (Rasoa part le 16) | Bornes semi-ouvertes `[arrivée, depart)` | Jeu d'essai « Ylang 16 → 18 janvier 2027 : accepté » |
+| 4 | R2 : bornes d'une période de fermeture `[debut, fin)` | Vanille 27 fév.→1er mars accepté ; 2→4 mars refusé (fermeture 1er→8 mars) | Fermeture prise en compte comme des réservations | Jeu d'essai Vanille (fermeture du 1er au 8 mars 2027) |
+| 5 | R3 : capacité | Ylang 2 adultes + 1 enfant = 3 places pour 2 | Refus : capacité (2 + 1 = 3 places pour 2) | Jeu d'essai « Ylang 10→13 février 2027, 2/1 » |
+| 6 | R2 : chevauchement d'une nuit | Ylang 13→15 janv. 2027 chevauche le séjour Rakoto (10→14) | Refus : occupé (une nuit en commun) | Jeu d'essai « Ylang 13 → 15 janvier 2027 : refus » |
 
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
-| ---------------------- | ----------------- | ------------ |
-|                        |                   |              |
+| --- | --- | --- |
+| | | |
 
 ## Réponses aux questions
+
 1. Deux segments se chevauchent ssi le début du premier est **strictement avant** la fin du deuxième **et** le début du deuxième est **strictement avant** la fin du premier. Avec `<=` à la place de `<`, un départ le jour J et une arrivée le jour J seraient comptés comme conflictuels (piège de l'annexe).
 
 2. Le client qui part libère le bungalow le matin ; le suivant arrive l'après-midi, il n'y a pas de nuit commune. Exemple de la vie réelle : un locataire rend les clés à 10 h, le suivant prend possession à 15 h le même jour.
-
 
 ## Bogue le plus instructif
 
