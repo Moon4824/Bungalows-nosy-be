@@ -15,12 +15,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N° | Date et heure    | Niveau | Tâche réalisée                                       | Hash du commit | Jeu d'essai vérifié                                                                     | Remarque                                                                              |
-| --- | ---------------- | ------ | ------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 0   | 18/12 12h28      | 1      | Contrôle de disponibilité (R2)                        | `3cce0e9`    | Ylang 14→16 janv. 2027 → **occupé** (Rasoa)                                      | Requête SQL unique avec paramètres liés ; paramètre ignoreId prévu               |
-| 1   | 18/12<br />13h24 | 1      | Câblage de la route /devis avec la disponibilité (R2) | d6aa328        | Ylang 14→16 janv. 2027 → **indisponible** ; Ylang 16→18 janv. 2027 → acceptable | Route /devis appelle désormais Disponibilite::estLibre() après le contrôle Demande |
-| 2   | 18/12<br />14h22 | 2      | Calcul de la taxe (R11)                                 |                | Cas F (14 nuits) → 28 000 Ar ; cas A (3 nuits, 2 adultes) → 12 000 Ar                   | Taxe plafonnée à 7 nuits ; enfants exonérés                                       |
-| 3   |                  |        |                                                         |                |                                                                                           |                                                                                       |
+| N° | Date et heure    | Niveau | Tâche réalisée                                       | Hash du commit | Jeu d'essai vérifié                                                                                | Remarque                                                                              |
+| --- | ---------------- | ------ | ------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 0   | 18/12 12h28      | 1      | Contrôle de disponibilité (R2)                        | `3cce0e9`    | Ylang 14→16 janv. 2027 → **occupé** (Rasoa)                                                 | Requête SQL unique avec paramètres liés ; paramètre ignoreId prévu               |
+| 1   | 18/12<br />13h24 | 1      | Câblage de la route /devis avec la disponibilité (R2) | d6aa328        | Ylang 14→16 janv. 2027 → **indisponible** ; Ylang 16→18 janv. 2027 → acceptable            | Route /devis appelle désormais Disponibilite::estLibre() après le contrôle Demande |
+| 2   | 18/12<br />14h22 | 2      | Calcul de la taxe (R11)                                 | `5cf3893`    | Cas F (14 nuits) → 28 000 Ar ; cas A (3 nuits, 2 adultes) → 12 000 Ar                              | Taxe plafonnée à 7 nuits ; enfants exonérés                                       |
+| 3   | 18/12<br />14h50 | 2      | Calcul des remises (R8–R10)                            | ca4cf99        | n=7 → 10 % ; n=14 → 15 % ; n=5, 2 terminés → 5 % ; n=5, 5 terminés → 8 % ; haute saison → 0 % | R8 (10 %/15 %) ; R9 (5 %/8 %, non applicable si haute saison) ; R10 : max des deux    |
 
 ## Relectures croisées
 
