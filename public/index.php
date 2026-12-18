@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Devis;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -68,6 +69,22 @@ Flight::route('POST /devis', function (): void {
 });
 
 //   POST /reserver       enregistre la réservation
+
 //   POST /annuler/@id    annule une réservation
+Flight::route('POST /annuler/@id', function (int|string $id): void {
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+    $res = Annulation::appliquer($db, (int) $id, $jour);
+
+    $type = $res['ok'] ? 'ok' : 'erreur';
+    $texte = $res['message'];
+    if ($res['ok']) {
+        $texte .= ' Pénalité : ' . $res['penalite']
+            . ' Ar, remboursement : ' . $res['remboursement']
+            . ' Ar, reste dû : ' . $res['reste_du'] . ' Ar.';
+    }
+
+    page(['message' => ['type' => $type, 'texte' => $texte]]);
+});
 
 Flight::start();
