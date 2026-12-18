@@ -32,5 +32,20 @@ final class Tarif
         return $basse;
     }
 
+    /** R6 : vrai pour les nuits du vendredi et du samedi. */
+    public static function estWeekEnd(string $nuit): bool
+    {
+        $jour = (int) Dates::lire($nuit)->format('N'); // 1=lundi ... 7=dimanche
+        return $jour === self::JOUR_VENDREDI || $jour === self::JOUR_SAMEDI;
+    }
 
+    /** R6 : prix d'une nuit arrondi à l'ariary le plus proche. */
+    public static function prixNuit(string $nuit, int $prixBase): int
+    {
+        $saison = self::saison($nuit);
+        $weekEnd = self::estWeekEnd($nuit) ? self::MAJORATION_WEEKEND : self::MAJORATION_NORMALE;
+        $moitieDiviseur = intdiv(self::DIVISEUR_PRIX, 2);
+
+        return intdiv($prixBase * $saison * $weekEnd + $moitieDiviseur, self::DIVISEUR_PRIX);
+    }
 }
