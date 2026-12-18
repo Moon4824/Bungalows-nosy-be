@@ -20,6 +20,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1   | 18/12 12h12 | 1 | Validation des dates (R1) et route `POST /devis` | `128a4a2` | 4 cas curl : 2027-02-30 refusé ; 10→12 déc. 2026 passé ; 10→10 fév. refusé ; 18→20 déc. 2026, jour=18 accepté | `<` et non `<=` ; date invalide = seul refus (retour immédiat) |
 | 2   | 18/12 12h41 | 1 | Contrôle de capacité et bungalow inexistant (R3) | `a584d3c` | Ylang 2 adultes/1 enfant refus ; Vanille 2/4 accepté ; Vanille 2/5 refus ; `id=99` refus ; 2027-02-30 toujours seul refus | Signature étendue avec `PDO $db` ; `intdiv($enfants+1, 2)` pour l'arrondi supérieur ; requête avec paramètre lié |
 | 3   | 18/12 13h07 | 1 | Contrôles de durée et d'adulte (R4) | `dd2b391` | 31 nuits refusé ; 30 nuits accepté ; 0 adulte refusé ; cumul durée + adulte + capacité ; régression 2027-02-30 | `> 30` et non `>= 30` ; `ecartJours()` appelé après R1 ; refus du même groupe accumulés |
+| 4   | 18/12 14h21 | 2 | Calcul de la saison d'une nuit (R5) | `13751f0` | 04/02/2027 basse 100 %, 16/07/2027 haute 150 %, 05/05/2027 moyenne 120 % | Comparaison sur `MM-JJ` ; haute saison de fin d'année en deux morceaux (`>= 12-15` ou `<= 01-05`) |
+| 5   | 18/12 14h22 | 2 | Prix d'une nuit et majoration week-end (R6) | `7b4ae18` | Vanille 180000 : jeu. 04/02/2027 = 180000 ; ven. 05/02/2027 = 216000 ; ven. 16/07/2027 = 324000 | Formule entière `intdiv(base*saison*weekEnd+5000,10000)` ; vendredi/samedi seulement |
+| 6   | 18/12 14h23 | 2 | Séjour minimal selon les nuits (R7) | `67e849f` | 24→27/12/2027 min 5 ; 14→16/07/2027 min 3 ; 20→23/12/2027 min 3 (accepté) | R7 testé sur toutes les nuits ; Noël prioritaire, sinon haute saison, sinon 1 |
 
 ## Relectures croisées
 
