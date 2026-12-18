@@ -15,20 +15,19 @@
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe) :
 
-| Classe | Rôle |
-| --- | --- |
-| `Base.php` | Connexion SQLite (fourni) |
-| `Dates.php` | Outils de dates : lire, écart en jours, ajouter, liste des nuits (fourni) |
-| `Demande.php` | Validation de la demande (R1, R3, R4) : dates valides, arrivée non passée, départ strictement après l'arrivée, durée ≤ 30 nuits, au moins un adulte, capacité et bungalow existant |
+| Classe                | Rôle                                                                                                                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Base.php`          | Connexion SQLite (fourni)                                                                                                                                                                                        |
+| `Dates.php`         | Outils de dates : lire, écart en jours, ajouter, liste des nuits (fourni)                                                                                                                                       |
+| `Demande.php`       | Validation de la demande (R1, R3, R4) : dates valides, arrivée non passée, départ strictement après l'arrivée, durée ≤ 30 nuits, au moins un adulte, capacité et bungalow existant                       |
 | `Disponibilite.php` | Contrôle de disponibilité (R2) : une requête SQL compte les lignes en conflit (réservations `CONFIRMEE` et périodes de fermeture), avec un paramètre `ignoreId` pour ignorer une réservation précise |
-| `Tarif.php` | Saisons (R5), week-end et prix d'une nuit (R6) : `saison()`, `estWeekEnd()`, `prixNuit()` |
-| `Sejour.php` | Séjour minimal (R7) : `minimumNuits()` selon haute saison / période de Noël |
-| `Remise.php` | Remises (R8–R10) : `dureePourcentage()`, `fidelitePourcentage()`, `pourcentage()`, `type()`, `montant()`, `compterTermines()` |
-| `Taxe.php` | Taxe de séjour (R11) : 2 000 Ar/adulte/nuit, plafonnée à 7 nuits |
-| `Acompte.php` | Acompte (R12) : 30 % du net arrondi au millier supérieur, net entier si arrivée < 7 jours |
-| `Devis.php` | Orchestration du devis : validation, R7+R2, calcul lignes/détail, `reservable` |
-| `Reservation.php` | Réservation sûre (R15) : `BEGIN IMMEDIATE`, vérif dispo + INSERT dans la même transaction |
-
+| `Tarif.php`         | Saisons (R5), week-end et prix d'une nuit (R6) : `saison()`, `estWeekEnd()`, `prixNuit()`                                                                                                                  |
+| `Sejour.php`        | Séjour minimal (R7) : `minimumNuits()` selon haute saison / période de Noël                                                                                                                                 |
+| `Remise.php`        | Remises (R8–R10) : `dureePourcentage()`, `fidelitePourcentage()`, `pourcentage()`, `type()`, `montant()`, `compterTermines()`                                                                       |
+| `Taxe.php`          | Taxe de séjour (R11) : 2 000 Ar/adulte/nuit, plafonnée à 7 nuits                                                                                                                                              |
+| `Acompte.php`       | Acompte (R12) : 30 % du net arrondi au millier supérieur, net entier si arrivée < 7 jours                                                                                                                      |
+| `Devis.php`         | Orchestration du devis : validation, R7+R2, calcul lignes/détail, `reservable`                                                                                                                                |
+| `Reservation.php`   | Réservation sûre (R15) : `BEGIN IMMEDIATE`, vérif dispo + INSERT dans la même transaction                                                                                                                  |
 
 ## Cas limites repérés (au moins 5)
 
@@ -43,12 +42,12 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe) :
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-| --- | --- | --- |
-| 14 ou plus (28 ou plus) | 0 % | 0 % |
-| 7 à 13 (14 à 27) | 30 % | 30 % |
-| 2 à 6 (4 à 13) | 70 % | 70 % |
-| 0 ou 1 (0 à 3), ou arrivée dépassée | 100 % | 100 % |
+| Jours avant l'arrivée                  | Hors haute saison | Haute saison |
+| --------------------------------------- | ----------------- | ------------ |
+| 14 ou plus (28 ou plus)                 | 0 %               | 0 %          |
+| 7 à 13 (14 à 27)                      | 30 %              | 30 %         |
+| 2 à 6 (4 à 13)                        | 70 %              | 70 %         |
+| 0 ou 1 (0 à 3), ou arrivée dépassée | 100 %             | 100 %        |
 
 Les seuils entre parenthèses s'appliquent quand la **nuit d'arrivée** est de haute saison (R14) ; le pourcentage, lui, ne change pas d'une colonne à l'autre.
 
@@ -56,19 +55,17 @@ Les seuils entre parenthèses s'appliquent quand la **nuit d'arrivée** est de h
 
 1. Deux segments se chevauchent ssi le début du premier est **strictement avant** la fin du deuxième **et** le début du deuxième est **strictement avant** la fin du premier : `arrivee < :depart AND depart > :arrivee`. Avec `<=` à la place de `<`, un départ le jour J et une arrivée le jour J seraient comptés comme conflictuels (piège de l'annexe).
 
-   | Période 1 | Période 2 | Chevauchement ? |
-   | --- | --- | --- |
+   | Période 1     | Période 2     | Chevauchement ?                        |
+   | -------------- | -------------- | -------------------------------------- |
    | 10 → 14 janv. | 14 → 16 janv. | non (départ jour J = arrivée jour J) |
-   | 10 → 14 janv. | 13 → 15 janv. | oui (nuit du 13) |
-   | 10 → 20 janv. | 12 → 13 janv. | oui (période contenue) |
-   | 10 → 12 janv. | 10 → 12 janv. | oui (identiques) |
-
+   | 10 → 14 janv. | 13 → 15 janv. | oui (nuit du 13)                       |
+   | 10 → 20 janv. | 12 → 13 janv. | oui (période contenue)                |
+   | 10 → 12 janv. | 10 → 12 janv. | oui (identiques)                       |
 2. Le client qui part libère le bungalow le matin ; le suivant arrive l'après-midi, il n'y a pas de nuit commune. Exemple de la vie réelle : un locataire rend les clés à 10 h, le suivant prend possession à 15 h le même jour.
-
 3. « Non cumulable » (R10) signifie que les deux remises existent (longue durée et fidélité) mais on n'en garde que la plus forte : dans l'exemple C (7 nuits et 5 séjours terminés), la remise de longueur vaut 10 % et celle de fidélité 8 % → on garde 10 %. « Non applicable » (R9) signifie que la fidélité ne s'applique tout simplement pas : dans l'exemple E (séjour en haute saison), aucune remise de fidélité n'est calculée, même si le client a 5 séjours terminés.
-
 4. La taxe est de 28 000 Ar pour 14 nuits car elle est plafonnée à 7 nuits : `2000 * adultes * min(nbNuits, 7)` = `2000 * 2 * min(14, 7)` = 28 000 Ar (et non 14 nuits × 2 adultes × 2 000 = 56 000 Ar).
-
+5. Les **seuils** de jours sont doublés quand la **nuit d'arrivée** est en haute saison (R14), pas les pourcentages. Le 14 juillet 2027 est en saison moyenne : 13 jours avant l'arrivée tombe dans la tranche 7–13 → **30 %**. Le 15 juillet 2027 est en haute saison (seule la nuit d'arrivée compte) : les seuils doublés donnent la tranche 4–13 pour 13 jours → **70 %**.
+6. Un `DELETE` supprimerait l'historique de la réservation. Deux informations perdues : (1) **la pénalité et le remboursement** calculés à l'annulation (preuve financière de ce qui a été retenu/remboursé) ; (2) **la date d'annulation** (preuve que l'annulation a eu lieu, ainsi que le lien avec la somme versée). La suppression logique (`statut = 'ANNULEE'`, champs conservés) libère le bungalow tout en gardant ces informations.
 7. Sans verrou, deux clients peuvent se croiser entre la vérification de disponibilité et l'insertion :
 
    | Temps | Client A | Client B |
