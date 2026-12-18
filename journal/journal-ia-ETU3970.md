@@ -16,13 +16,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N° | Heure | Outil et modèle         | Demande (résumé en une phrase)                 | Réponse : gardée, modifiée ou rejetée | Vos modifications                                                                           | Vérification faite (jeu d'essai, relecture)                                                         | Hash du commit |
-| --- | ----- | ------------------------ | ------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------- |
-| 0   | 11h47 | OpenCode , Flint1.1 Free | Requête SQL pour compter les conflits           | Gardée                                   |                                                                                             | 12→16 janv. → **occupé** (2 conflits)                                                       | `3cce0e9`    |
-| 1   | 13h24 | OpenCode , Flint1.1 Free | Intégrer la disponibilité dans la route /devis | Gardée                                   | La route appelle `Disponibilite::estLibre()` après le contrôle `Demande`              | Ylang 14→16 janv. 2027 → refus ; Ylang 16→18 janv. 2027 → acceptable                             | `d6aa328`    |
-| 2   | 14h22 | OpenCode , Flint1.1 Free | Calcul de la taxe (R11)                          | Modifiee                                  | Mettre les valeurs dans des constante                                                      | Cas F (14 nuits) → 28 000 Ar ; Cas A (3 nuits, 2 adultes) → 12 000 Ar                              | `5cf3893`    |
-
-
+| N° | Heure | Outil et modèle         | Demande (résumé en une phrase)                    | Réponse : gardée, modifiée ou rejetée | Vos modifications                                                              | Vérification faite (jeu d'essai, relecture)                                            | Hash du commit |
+| --- | ----- | ------------------------ | --------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | -------------- |
+| 0   | 11h47 | OpenCode , Flint1.1 Free | Requête SQL pour compter les conflits              | Gardée                                   |                                                                                | 12→16 janv. → **occupé** (2 conflits)                                          | `3cce0e9`    |
+| 1   | 13h24 | OpenCode , Flint1.1 Free | Intégrer la disponibilité dans la route /devis    | Gardée                                   | La route appelle `Disponibilite::estLibre()` après le contrôle `Demande` | Ylang 14→16 janv. 2027 → refus ; Ylang 16→18 janv. 2027 → acceptable                | `d6aa328`    |
+| 2   | 14h22 | OpenCode , Flint1.1 Free | Calcul de la taxe (R11)                             | Modifiee                                  | Mettre les valeurs dans des constante                                         | Cas F (14 nuits) → 28 000 Ar ; Cas A (3 nuits, 2 adultes) → 12 000 Ar                 | `5cf3893`    |
+| 3   | 15h08 | OpenCode , Flint1.1 Free | Assemblage du devis et route POST /devis (niveau 2) | Gardée                                   | Remise::montant/type/compterTermines ajoutés                                  | Cas A/C/D/E/G OK via Devis::calculer() ; smoke test HTTP /devis (200, bouton Réserver) | 2de1ac2        |
 
 Bilan personnel (trois à cinq lignes)
 

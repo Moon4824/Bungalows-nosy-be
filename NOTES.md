@@ -21,6 +21,12 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe) :
 | `Dates.php` | Outils de dates : lire, écart en jours, ajouter, liste des nuits (fourni) |
 | `Demande.php` | Validation de la demande (R1, R3, R4) : dates valides, arrivée non passée, départ strictement après l'arrivée, durée ≤ 30 nuits, au moins un adulte, capacité et bungalow existant |
 | `Disponibilite.php` | Contrôle de disponibilité (R2) : une requête SQL compte les lignes en conflit (réservations `CONFIRMEE` et périodes de fermeture), avec un paramètre `ignoreId` pour ignorer une réservation précise |
+| `Tarif.php` | Saisons (R5), week-end et prix d'une nuit (R6) : `saison()`, `estWeekEnd()`, `prixNuit()` |
+| `Sejour.php` | Séjour minimal (R7) : `minimumNuits()` selon haute saison / période de Noël |
+| `Remise.php` | Remises (R8–R10) : `dureePourcentage()`, `fidelitePourcentage()`, `pourcentage()`, `type()`, `montant()`, `compterTermines()` |
+| `Taxe.php` | Taxe de séjour (R11) : 2 000 Ar/adulte/nuit, plafonnée à 7 nuits |
+| `Acompte.php` | Acompte (R12) : 30 % du net arrondi au millier supérieur, net entier si arrivée < 7 jours |
+| `Devis.php` | Orchestration du devis : validation, R7+R2, calcul lignes/détail, `reservable` |
 
 
 ## Cas limites repérés (au moins 5)
