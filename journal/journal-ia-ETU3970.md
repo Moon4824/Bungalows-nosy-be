@@ -23,6 +23,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2   | 14h22 | OpenCode , Flint1.1 Free | Calcul de la taxe (R11)                          | Modifiee                                  | Mettre les valeurs dans des constante                                                      | Cas F (14 nuits) → 28 000 Ar ; Cas A (3 nuits, 2 adultes) → 12 000 Ar                              | `5cf3893`    |
 
 
+
 Bilan personnel (trois à cinq lignes)
 
 1. L'IA a proposé `<=` pour la condition de chevauchement, ce qui aurait fait refuser le cas « départ jour J / arrivée jour J » ; repéré avec le tableau à la main du md (question 1).
