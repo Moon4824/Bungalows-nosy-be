@@ -8,6 +8,8 @@ use Bungalows\Base;
 use Bungalows\Devis;
 use Bungalows\Reservation;
 use Bungalows\Annulation;
+use Bungalows\Disponibilite;
+use Bungalows\Dates;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -105,6 +107,27 @@ Flight::route('POST /annuler/@id', function (int|string $id): void {
     }
 
     page(['message' => ['type' => $type, 'texte' => $texte]]);
+});
+
+// Bonus A : prochaine arrivée libre
+Flight::route('POST /prochaine-dispo', function (): void {
+    $db = Base::ouvrir();
+    $idBungalow = (int) (Flight::request()->data->id_bungalow ?? 0);
+    $nbNuits = (int) (Flight::request()->data->nb_nuits ?? 1);
+    $debut = (string) (Flight::request()->data->debut ?? jourDuFormulaire());
+
+    if (Dates::lire($debut) === null || $nbNuits < 1) {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Paramètres invalides pour la recherche de disponibilité.']]);
+        return;
+    }
+
+    $date = Disponibilite::prochaineArriveeLibre($db, $idBungalow, $nbNuits, $debut);
+
+    $texte = $date === null
+        ? 'Aucune date libre trouvée dans un horizon d\'un an.'
+        : 'Prochaine arrivée libre : ' . $date . ' (départ le ' . Dates::ajouter($date, $nbNuits) . ', ' . $nbNuits . ' nuit(s)).';
+
+    page(['message' => ['type' => $date === null ? 'erreur' : 'ok', 'texte' => $texte]]);
 });
 
 Flight::start();

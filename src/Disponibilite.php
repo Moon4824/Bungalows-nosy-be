@@ -39,20 +39,20 @@ final class Disponibilite
     public static function compterConflits(PDO $db, int $idBungalow, string $arrivee, string $depart, ?int $ignoreId = null): int
     {
         $sql = "
-SELECT COUNT(*) AS n FROM (
-    SELECT 1 AS ligne FROM reservation r
-     WHERE r.statut = 'CONFIRMEE'
-       AND r.id_bungalow = :id_bungalow
-       AND :arrivee < r.depart
-       AND r.arrivee < :depart
-       AND (:ignoreId IS NULL OR r.id <> :ignoreId)
-    UNION ALL
-    SELECT 1 AS ligne FROM fermeture f
-     WHERE f.id_bungalow = :id_bungalow
-       AND :arrivee < f.fin
-       AND f.debut < :depart
-) AS conflits
-;";
+                SELECT COUNT(*) AS n FROM (
+                    SELECT 1 AS ligne FROM reservation r
+                     WHERE r.statut = 'CONFIRMEE'
+                       AND r.id_bungalow = :id_bungalow
+                       AND :arrivee < r.depart
+                       AND r.arrivee < :depart
+                       AND (:ignoreId IS NULL OR r.id <> :ignoreId)
+                    UNION ALL
+                    SELECT 1 AS ligne FROM fermeture f
+                     WHERE f.id_bungalow = :id_bungalow
+                       AND :arrivee < f.fin
+                       AND f.debut < :depart
+                ) AS conflits
+                ;";
 
         $params = [
             'id_bungalow' => $idBungalow,
@@ -65,4 +65,22 @@ SELECT COUNT(*) AS n FROM (
         $stmt->execute($params);
         return (int) $stmt->fetchColumn();
     }
+
+    public static function prochaineArriveeLibre(PDO $db, int $idBungalow, int $nbNuits, string $debut): ?string
+    {
+        if (Dates::lire($debut) === null || $nbNuits < 1) {
+            return null; // ou gérer en erreur
+        }
+
+        $limite = Dates::ajouter($debut, 365);
+
+        for ($arrivee = $debut; $arrivee <= $limite; $arrivee = Dates::ajouter($arrivee, 1)) {
+            $depart = Dates::ajouter($arrivee, $nbNuits);
+            if (Disponibilite::estLibre($db, $idBungalow, $arrivee, $depart)) {
+                return $arrivee;
+            }
+        }
+
+        return null; // => afficher "aucune"
+    }   
 }
