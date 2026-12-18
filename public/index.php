@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Devis;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -68,6 +69,25 @@ Flight::route('POST /devis', function (): void {
 });
 
 //   POST /reserver       enregistre la réservation
+Flight::route('POST /reserver', function (): void {
+    $d    = demande();
+    $jour = jourDuFormulaire();
+    $db   = Base::ouvrir();
+
+    $resultat = (new Devis())->calculer($db, $d, $jour);
+    if (empty($resultat['reservable'])) {
+        page(['saisie' => $d, 'resultat' => $resultat]);
+        return;
+    }
+
+    $res = Reservation::enregistrer($db, $d, $jour, $resultat);
+    if (is_array($res)) {
+        page(['saisie' => $d, 'resultat' => ['erreurs' => $res, 'reservable' => false]]);
+        return;
+    }
+
+    page(['saisie' => $d, 'message' => ['type' => 'ok', 'texte' => 'Réservation confirmée (n°' . $res . '). Acompte versé : ' . number_format((int) $resultat['acompte'], 0, ',', ' ') . ' Ar.']]);
+});
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
