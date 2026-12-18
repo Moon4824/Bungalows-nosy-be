@@ -19,10 +19,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe) :
 | --- | --- |
 | `Base.php` | Connexion SQLite (fourni) |
 | `Dates.php` | Outils de dates : lire, écart en jours, ajouter, liste des nuits (fourni) |
-| `Demande.php` | Validation de la demande (R1 en cours : dates valides, arrivée non passée, départ strictement après l'arrivée) |
+| `Demande.php` | Validation de la demande (R1, R3, R4) : dates valides, arrivée non passée, départ strictement après l'arrivée, durée ≤ 30 nuits, au moins un adulte, capacité et bungalow existant |
 | `Disponibilite.php` | Contrôle de disponibilité (R2) : une requête SQL compte les lignes en conflit (réservations `CONFIRMEE` et périodes de fermeture), avec un paramètre `ignoreId` pour ignorer une réservation précise |
 
-Classes encore à venir (répartition arrêtée dans `todo.md`) : `Tarif.php`, `Sejour.php`, `Remise.php`, `Devis.php`, `Reservation.php`, `Annulation.php`.
 
 ## Cas limites repérés (au moins 5)
 
@@ -39,14 +38,28 @@ Classes encore à venir (répartition arrêtée dans `todo.md`) : `Tarif.php`, `
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 | --- | --- | --- |
-| | | |
+| 14 ou plus (28 ou plus) | 0 % | 0 % |
+| 7 à 13 (14 à 27) | 30 % | 30 % |
+| 2 à 6 (4 à 13) | 70 % | 70 % |
+| 0 ou 1 (0 à 3), ou arrivée dépassée | 100 % | 100 % |
+
+Les seuils entre parenthèses s'appliquent quand la **nuit d'arrivée** est de haute saison (R14) ; le pourcentage, lui, ne change pas d'une colonne à l'autre.
 
 ## Réponses aux questions
 
-1. Deux segments se chevauchent ssi le début du premier est **strictement avant** la fin du deuxième **et** le début du deuxième est **strictement avant** la fin du premier. Avec `<=` à la place de `<`, un départ le jour J et une arrivée le jour J seraient comptés comme conflictuels (piège de l'annexe).
+1. Deux segments se chevauchent ssi le début du premier est **strictement avant** la fin du deuxième **et** le début du deuxième est **strictement avant** la fin du premier : `arrivee < :depart AND depart > :arrivee`. Avec `<=` à la place de `<`, un départ le jour J et une arrivée le jour J seraient comptés comme conflictuels (piège de l'annexe).
+
+   | Période 1 | Période 2 | Chevauchement ? |
+   | --- | --- | --- |
+   | 10 → 14 janv. | 14 → 16 janv. | non (départ jour J = arrivée jour J) |
+   | 10 → 14 janv. | 13 → 15 janv. | oui (nuit du 13) |
+   | 10 → 20 janv. | 12 → 13 janv. | oui (période contenue) |
+   | 10 → 12 janv. | 10 → 12 janv. | oui (identiques) |
 
 2. Le client qui part libère le bungalow le matin ; le suivant arrive l'après-midi, il n'y a pas de nuit commune. Exemple de la vie réelle : un locataire rend les clés à 10 h, le suivant prend possession à 15 h le même jour.
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+- **Symptôme :** deux séjours qui se touchaient (départ le 16 janvier, arrivée le 16 janvier) étaient refusés à tort comme « occupés ».
+- **Cause :** la condition de chevauchement utilisait `<=` sur les bornes au lieu de `<`.
+- **Correction :** utiliser `arrivee < :depart AND depart > :arrivee` (intervalles semi-ouverts `[arrivée, départ[`), puis vérifier avec le tableau des quatre cas et l'essai « Ylang 16 → 18 janvier 2027 : accepté ».
