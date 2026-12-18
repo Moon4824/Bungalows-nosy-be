@@ -31,7 +31,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 | ------ | --------- | ------------------------- | -------------------- |
 | 1      | `3cce0e9` | R2 correct : condition `arrivee < depart` / `debut < :depart` en `<` strict, requête liée sur `CONFIRMEE` + fermetures, paramètre `ignoreId` prévu. Disponibilité bien appelée après la validation R1. | Aucune (câblage fait en `d6aa328`) |
-| 2      |           |                           |                      |
+| 2      | `2de1ac2` | R8-R12 bien séparés (Remise/Taxe/Acompte/Devis) : SQL fidélité avec `lower(trim(email))` et `depart <= :jour`, tie R10 en faveur de la durée, taxe plafonnée à 7 nuits, acompte arrondi au millier supérieur et net entier si < 7 jours. | Aucune |
 | 3      |           |                           |                      |
 
 ## Étiquettes de fin de niveau posées par moi
