@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Demande;
+use Bungalows\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -56,9 +57,9 @@ Flight::route('GET /', fn () => page());
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 Flight::route('POST /devis', function (): void {
-    $d    = demande();
-    $jour = jourDuFormulaire();
-    $db   = Base::ouvrir();                       // ← à ajouter
+    $d    = demande();            // lit les champs du formulaire
+    $jour = jourDuFormulaire();   // lit la date simulée
+    $db   = Base::ouvrir();
 
     $erreurs = (new Demande())->valid($db, $d, $jour);   // ← $db en premier
 
@@ -66,6 +67,15 @@ Flight::route('POST /devis', function (): void {
         page([
             'saisie'   => $d,
             'resultat' => ['erreurs' => $erreurs],
+        ]);
+        return;
+    }
+
+    // R2 : la période demandée doit être libre pour le bungalow.
+    if (!Disponibilite::estLibre($db, (int) $d['id_bungalow'], $d['arrivee'], $d['depart'])) {
+        page([
+            'saisie'   => $d,
+            'resultat' => ['erreurs' => ['Le bungalow est indisponible sur les dates demandées.']],
         ]);
         return;
     }
