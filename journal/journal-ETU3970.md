@@ -19,23 +19,23 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | --- | ---------------- | ------ | ------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 0   | 18/12 12h28      | 1      | Contrôle de disponibilité (R2)                        | `3cce0e9`    | Ylang 14→16 janv. 2027 → **occupé** (Rasoa)                                      | Requête SQL unique avec paramètres liés ; paramètre ignoreId prévu               |
 | 1   | 18/12<br />13h24 | 1      | Câblage de la route /devis avec la disponibilité (R2) | d6aa328        | Ylang 14→16 janv. 2027 → **indisponible** ; Ylang 16→18 janv. 2027 → acceptable | Route /devis appelle désormais Disponibilite::estLibre() après le contrôle Demande |
-| 2   |                  |        |                                                         |                |                                                                                           |                                                                                       |
+| 2   | 18/12<br />14h22 | 2      | Calcul de la taxe (R11)                                 |                | Cas F (14 nuits) → 28 000 Ar ; cas A (3 nuits, 2 adultes) → 12 000 Ar                   | Taxe plafonnée à 7 nuits ; enfants exonérés                                       |
 | 3   |                  |        |                                                         |                |                                                                                           |                                                                                       |
 
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
 
-| Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-| ------ | --------- | ------------------------- | -------------------- |
-| 1      | `dd2b391` | Demande::valid couvre R1, R3 (capacité via intdiv((enfants + 1) / 2)) et R4 (durée ≤ 30 nuits, adulte ≥ 1) | |
-| 2      |           |                           |                      |
-| 3      |           |                           |                      |
+| Niveau | Hash relu   | Remarque faite à l'autre                                                                                      | Suite donnée (hash) |
+| ------ | ----------- | -------------------------------------------------------------------------------------------------------------- | -------------------- |
+| 1      | `dd2b391` | Demande::valid couvre R1, R3 (capacité via intdiv((enfants + 1) / 2)) et R4 (durée ≤ 30 nuits, adulte ≥ 1) |                      |
+| 2      |             |                                                                                                                |                      |
+| 3      |             |                                                                                                                |                      |
 
 ## Étiquettes de fin de niveau posées par moi
 
-| Niveau | Étiquette Git | Hash |
-| ------ | -------------- | ---- |
-| 1      | `niveau-1`   |      |
-| 2      | `niveau-2`   |      |
-| 3      | `niveau-3`   |      |
+| Niveau | Étiquette Git | Hash        |
+| ------ | -------------- | ----------- |
+| 1      | `niveau-1`   | `a4a133b` |
+| 2      | `niveau-2`   |             |
+| 3      | `niveau-3`   |             |
