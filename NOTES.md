@@ -69,6 +69,17 @@ Les seuils entre parenthèses s'appliquent quand la **nuit d'arrivée** est de h
 
 4. La taxe est de 28 000 Ar pour 14 nuits car elle est plafonnée à 7 nuits : `2000 * adultes * min(nbNuits, 7)` = `2000 * 2 * min(14, 7)` = 28 000 Ar (et non 14 nuits × 2 adultes × 2 000 = 56 000 Ar).
 
+7. Sans verrou, deux clients peuvent se croiser entre la vérification de disponibilité et l'insertion :
+
+   | Temps | Client A | Client B |
+   | --- | --- | --- |
+   | t1 | vérifie le créneau → libre | |
+   | t2 | | vérifie le créneau → libre (A n'a pas encore inséré) |
+   | t3 | insère la réservation | |
+   | t4 | | insère la réservation → **double réservation** |
+
+   Avec `BEGIN IMMEDIATE`, A prend le verrou d'écriture dès le début de la transaction (avant la vérification). B ne peut pas obtenir son propre `BEGIN IMMEDIATE` tant que A n'a pas fait `COMMIT` ou `ROLLBACK` (SQLite renvoie `database is locked`). Quand B peut enfin continuer, il relit la disponibilité et voit la réservation de A : il refuse. (Voir la sortie de `concurrence.php`.)
+
 ## Bogue le plus instructif
 
 - **Symptôme :** deux séjours qui se touchaient (départ le 16 janvier, arrivée le 16 janvier) étaient refusés à tort comme « occupés ».
