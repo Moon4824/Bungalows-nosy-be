@@ -56,10 +56,11 @@ Flight::route('GET /', fn () => page());
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 Flight::route('POST /devis', function (): void {
-    $d    = demande();            // lit les champs du formulaire
-    $jour = jourDuFormulaire();   // lit la date simulée
+    $d    = demande();
+    $jour = jourDuFormulaire();
+    $db   = Base::ouvrir();                       // ← à ajouter
 
-    $erreurs = (new Demande())->valid($d, $jour);
+    $erreurs = (new Demande())->valid($db, $d, $jour);   // ← $db en premier
 
     if ($erreurs !== []) {
         page([
