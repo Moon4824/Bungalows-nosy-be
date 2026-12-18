@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 | ------ | --------- | ------------------------- | -------------------- |
-| 1      |           |                           |                      |
+| 1      | `dd2b391` | Demande::valid couvre R1, R3 (capacité via intdiv((enfants + 1) / 2)) et R4 (durée ≤ 30 nuits, adulte ≥ 1) | |
 | 2      |           |                           |                      |
 | 3      |           |                           |                      |
 

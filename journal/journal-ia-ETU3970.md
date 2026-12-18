@@ -1,3 +1,4 @@
+
 # Journal d'usage de l'IA individuel
 
 **Nom et prénom :** RAKOTONDRAMANANA Andriantsoa Iantran'ny Avo
@@ -19,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure        | Outil et modèle         | Demande (résumé en une phrase)                 | Réponse : gardée, modifiée ou rejetée | Vos modifications                                                              | Vérification faite (jeu d'essai, relecture)                             | Hash du commit |
 | --- | ------------ | ------------------------ | ------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------ | -------------- |
 | 0   | 11h47        | OpenCode , Flint1.1 Free | Requête SQL pour compter les conflits           | Gardée                                   |                                                                                | 12→16 janv. → **occupé** (2 conflits)                           | `3cce0e9`    |
-| 1   | 13h25d6aa328 | OpenCode , Flint1.1 Free | Intégrer la disponibilité dans la route /devis | Gardée                                   | La route appelle `Disponibilite::estLibre()` après le contrôle `Demande` | Ylang 14→16 janv. 2027 → refus ; Ylang 16→18 janv. 2027 → acceptable | d6aa328        |
+| 1   | 13h24 | OpenCode , Flint1.1 Free | Intégrer la disponibilité dans la route /devis | Gardée | La route appelle `Disponibilite::estLibre()` après le contrôle `Demande` | Ylang 14→16 janv. 2027 → refus ; Ylang 16→18 janv. 2027 → acceptable | `d6aa328` |
 | 2   |              |                          |                                                  |                                           |                                                                                |                                                                          |                |
 | 3   |              |                          |                                                  |                                           |                                                                                |                                                                          |                |
 
