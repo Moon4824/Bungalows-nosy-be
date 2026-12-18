@@ -25,6 +25,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5   | 18/12<br />15h09 | 2      | Assemblage du devis et câblage POST /devis (R7–R12)   | `2de1ac2`        | Cas A/C/D/E/G via Devis::calculer() + smoke test HTTP (devis affiché, bouton Réserver)                                 | R7+R2 affichés ensemble ; détail nuit par nuit ; lignes (nuits, sous-total, remise, net, taxe, total, acompte) |
 | 6   | 18/12<br />15h47 | 3      | Réservation sûre (R15)                                | `ad2cb91`        | 1ère réservation insérée (id=1, CONFIRMEE, net/taxe/verse/cree_le OK) ; 2e tentative même créneau → refus         | BEGIN IMMEDIATE + vérif dispo dans la transaction + COMMIT/ROLLBACK ; route /reserver recalcule le devis        |
 | 7   | 18/12<br />15h49 | 3      | Preuve de concurrence (R15, concurrence.php)            | `2f03c21`        | Sans verrou : 2 insertions passent ; avec BEGIN IMMEDIATE : B bloqué (database is locked) puis refus après COMMIT de A | Script 2 connexions PDO, base réinitialisée entre démos ; sortie notée dans NOTES.md                         |
+| 8   | 18/12<br />17h15 | Bonus  | Bonus B — déclencheur anti-chevauchement (SQL)         |                | 1er INSERT direct OK ; 2e INSERT direct refusé (`CHEVAUCHEMENT`) sur base neuve                                 | Trigger BEFORE INSERT sur reservation CONFIRMEE (RAISE ABORT) ; question bonus répondue dans NOTES.md |
 
 ## Relectures croisées
 
