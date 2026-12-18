@@ -28,6 +28,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 |                        |                   |              |
 
 ## Réponses aux questions
+1. Deux segments se chevauchent ssi le début du premier est **strictement avant** la fin du deuxième **et** le début du deuxième est **strictement avant** la fin du premier. Avec `<=` à la place de `<`, un départ le jour J et une arrivée le jour J seraient comptés comme conflictuels (piège de l'annexe).
+
+2. Le client qui part libère le bungalow le matin ; le suivant arrive l'après-midi, il n'y a pas de nuit commune. Exemple de la vie réelle : un locataire rend les clés à 10 h, le suivant prend possession à 15 h le même jour.
+
 
 ## Bogue le plus instructif
 
