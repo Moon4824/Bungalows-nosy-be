@@ -27,6 +27,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe) :
 | `Taxe.php` | Taxe de séjour (R11) : 2 000 Ar/adulte/nuit, plafonnée à 7 nuits |
 | `Acompte.php` | Acompte (R12) : 30 % du net arrondi au millier supérieur, net entier si arrivée < 7 jours |
 | `Devis.php` | Orchestration du devis : validation, R7+R2, calcul lignes/détail, `reservable` |
+| `Reservation.php` | Réservation sûre (R15) : `BEGIN IMMEDIATE`, vérif dispo + INSERT dans la même transaction |
 
 
 ## Cas limites repérés (au moins 5)
@@ -73,3 +74,30 @@ Les seuils entre parenthèses s'appliquent quand la **nuit d'arrivée** est de h
 - **Symptôme :** deux séjours qui se touchaient (départ le 16 janvier, arrivée le 16 janvier) étaient refusés à tort comme « occupés ».
 - **Cause :** la condition de chevauchement utilisait `<=` sur les bornes au lieu de `<`.
 - **Correction :** utiliser `arrivee < :depart AND depart > :arrivee` (intervalles semi-ouverts `[arrivée, départ[`), puis vérifier avec le tableau des quatre cas et l'essai « Ylang 16 → 18 janvier 2027 : accepté ».
+
+### Niveau 3 — concurrence (R15)
+
+- **Symptôme :** deux clients réservent le même bungalow sur le même créneau en même temps.
+- **Cause :** sans verrou, A vérifie libre → B vérifie libre → A insère → B insère (les deux voient le créneau libre).
+- **Correction :** `BEGIN IMMEDIATE` avant la vérification + insertion, `COMMIT`/`ROLLBACK` dans tous les cas.
+
+Sortie de `php concurrence.php` :
+
+```
+--- (a) SANS verrou (interleaving) ---
+A voit libre ? oui
+B voit libre ? oui
+A insère la réservation (id=11)
+B insère la réservation (id=12)
+Réservations CONFIRMEE sur ce créneau : 2  <-- DOUBLE RÉSERVATION (bug)
+
+--- (b) AVEC verrou BEGIN IMMEDIATE ---
+A : BEGIN IMMEDIATE (verrou d'écriture pris)
+A voit libre ? oui
+A insère (pas encore commit)
+B : BEGIN IMMEDIATE refusé -> SQLSTATE[HY000]: General error: 5 database is locked
+A : COMMIT
+B (après commit de A) voit libre ? non
+B : ROLLBACK (refusé, bungalow déjà pris)
+Réservations CONFIRMEE sur ce créneau : 1  <-- UNE SEULE réservation (protégé)
+```
