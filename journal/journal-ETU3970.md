@@ -17,7 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée   | Hash du commit | Jeu d'essai vérifié                                | Remarque |
 | --- | ------------- | ------ | ------------------- | -------------- | ---------------------------------------------------- | -------- |
-| 0   | 11h30         | 1      | Disponnibilite (R2) | 3cce0e9        | Ylang 14→16 janv. 2027 → **occupé** (Rasoa) |          |
+| 0   | 18/12 12h28 | 1      | Contrôle de disponibilité (R2) | `3cce0e9` | Ylang 14→16 janv. 2027 → **occupé** (Rasoa) | Requête SQL unique avec paramètres liés ; paramètre ignoreId prévu |
 | 1   |               |        |                     |                |                                                      |          |
 | 2   |               |        |                     |                |                                                      |          |
 | 3   |               |        |                     |                |                                                      |          |

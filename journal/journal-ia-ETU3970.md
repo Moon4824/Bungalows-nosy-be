@@ -18,18 +18,18 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle         | Demande (résumé en une phrase)      | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture)   | Hash du commit |
 | --- | ----- | ------------------------ | ------------------------------------- | ----------------------------------------- | ----------------- | ---------------------------------------------- | -------------- |
-| 0   | 11h47 | OpenCode , Flint1.1 Free | Requete sql pour compter les conflits | Gardee                                    |                   | 12→16 janv. → **occupé** (2 conflits) | 3cce0e9        |
+| 0   | 11h47 | OpenCode , Flint1.1 Free | Requête SQL pour compter les conflits | Gardée | | 12→16 janv. → **occupé** (2 conflits) | `3cce0e9` |
 | 1   |       |                          |                                       |                                           |                   |                                                |                |
 | 2   |       |                          |                                       |                                           |                   |                                                |                |
 | 3   |       |                          |                                       |                                           |                   |                                                |                |
 
 Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. L'IA a proposé `<=` pour la condition de chevauchement, ce qui aurait fait refuser le cas « départ jour J / arrivée jour J » ; repéré avec le tableau à la main du md (question 1).
+2. J'ai compris pourquoi la comparaison de texte fonctionne pour les dates au format `AAAA-MM-JJ`.
+3. R2 : une période se chevauche ssi elle partage au moins une nuit ; les réservations non `CONFIRMEE` (annulées) ne bloquent pas le bungalow.
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
