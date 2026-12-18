@@ -56,16 +56,26 @@ final class Annulation
 
     private static function pourcentagePenalite(int $joursAvant, string $arrivee): int
     {
-        // R13 : arrivée hors haute saison (R14 doublera les seuils si haute saison)
-        if ($joursAvant >= 14) {
-            return 0;
+        $hauteSaison = Tarif::saison($arrivee) === 150;
+
+        $seuilSansPenalite = 14;
+        $seuilPenalite30 = 7;
+        $seuilPenalite70 = 2;
+
+        if ($hauteSaison) {
+            $seuilSansPenalite = 28;
+            $seuilPenalite30 = 14;
+            $seuilPenalite70 = 4;
         }
-        if ($joursAvant >= 7) {
-            return 30;
-        }
-        if ($joursAvant >= 2) {
-            return 70;
-        }
-        return 100; // 0, 1, ou arrivée dépassée (joursAvant négatif)
+
+        $pctSansPenalite = 0;
+        $pct_n1 = 30;
+        $pct_n2 = 70;
+        $pct1_nMax = 100;
+
+        if ($joursAvant >= $seuilSansPenalite) { return $pctSansPenalite; }
+        if ($joursAvant >= $seuilPenalite30)   { return $pct_n1; }
+        if ($joursAvant >= $seuilPenalite70)   { return $pct_n2; }
+        return $pct1_nMax;
     }
 }
