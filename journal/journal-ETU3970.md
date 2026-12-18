@@ -6,7 +6,7 @@
 
 ## Mode d'emploi
 
-1. Copiez ce modèle sous le nom `journal-ETU` suivi de **votre** numéro, par exemple `journal/journal-ETU1234.md`. Chaque personne du binôme tient **son propre** journal : deux fichiers, aucun conflit à la fusion.
+1. Copiez ce modèle sous le nom `journal-ETU` suivi de **votre** numéro, par exemple `journal/3cce0e9-ETU1234.md`. Chaque personne du binôme tient **son propre** journal : deux fichiers, aucun conflit à la fusion.
 2. Remplissez-le **au fil du travail**, une ligne par commit important (au moins un par tâche, et un par relecture croisée).
 3. Le hash s'obtient avec `git log --oneline` : recopiez les 7 premiers caractères du commit qui contient le travail décrit. Il n'est connu qu'après le commit : ajoutez-le au journal, puis validez le journal dans le commit suivant.
 4. Validez et poussez le fichier avec le reste (`git push`) : il fait partie du dépôt public.
@@ -17,7 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée   | Hash du commit | Jeu d'essai vérifié                                | Remarque |
 | --- | ------------- | ------ | ------------------- | -------------- | ---------------------------------------------------- | -------- |
-| 0   | 11h30         | 1      | Disponnibilite (R2) |                | Ylang 14→16 janv. 2027 → **occupé** (Rasoa) |          |
+| 0   | 11h30         | 1      | Disponnibilite (R2) | 3cce0e9        | Ylang 14→16 janv. 2027 → **occupé** (Rasoa) |          |
 | 1   |               |        |                     |                |                                                      |          |
 | 2   |               |        |                     |                |                                                      |          |
 | 3   |               |        |                     |                |                                                      |          |

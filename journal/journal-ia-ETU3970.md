@@ -18,7 +18,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle         | Demande (résumé en une phrase)      | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture)   | Hash du commit |
 | --- | ----- | ------------------------ | ------------------------------------- | ----------------------------------------- | ----------------- | ---------------------------------------------- | -------------- |
-| 0   | 11h47 | OpenCode , Flint1.1 Free | Requete sql pour compter les conflits | Gardee                                    |                   | 12→16 janv. → **occupé** (2 conflits) |                |
+| 0   | 11h47 | OpenCode , Flint1.1 Free | Requete sql pour compter les conflits | Gardee                                    |                   | 12→16 janv. → **occupé** (2 conflits) | 3cce0e9        |
 | 1   |       |                          |                                       |                                           |                   |                                                |                |
 | 2   |       |                          |                                       |                                           |                   |                                                |                |
 | 3   |       |                          |                                       |                                           |                   |                                                |                |
